@@ -1,5 +1,7 @@
 from datetime import timedelta
 
+from django.conf import settings
+from django.http import FileResponse
 from django.shortcuts import render
 from django.utils import timezone
 
@@ -64,3 +66,8 @@ def archive_page(request):
             ).order_by('title', 'id')
         )
     return render(request, 'habits/archive.html', {'habits': habits})
+
+
+def service_worker(request):
+    sw_path = settings.BASE_DIR / 'static' / 'service-worker.js'
+    return FileResponse(open(sw_path, 'rb'), content_type='application/javascript')

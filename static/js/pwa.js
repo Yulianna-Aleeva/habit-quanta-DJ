@@ -1,6 +1,5 @@
 export function registerServiceWorker() {
-  if (!('serviceWorker' in navigator)) {
-    return;
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/service-worker.js');
   }
-  navigator.serviceWorker.register('/static/service-worker.js');
 }
