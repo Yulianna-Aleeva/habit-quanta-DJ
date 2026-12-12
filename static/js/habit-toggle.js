@@ -12,13 +12,18 @@ async function handleToggle(button) {
       'X-CSRFToken': getCookie('csrftoken'),
     },
   });
+  const data = await response.json();
   if (!response.ok) {
+    if (data.detail) {
+      button.title = data.detail;
+      button.textContent = data.detail;
+    }
     return;
   }
-  const data = await response.json();
   const done = Boolean(data.is_completed);
   card.classList.toggle('habit-card--done', done);
   button.setAttribute('aria-pressed', String(done));
+  button.title = '';
   button.textContent = done ? 'Сделано' : 'Отметить';
 }
 
