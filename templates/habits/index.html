@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>КВАНТА ВОЛИ</h1>
+  <section aria-label='Привычки'>
+    {% for habit in habits %}
+      <article class='habit-card'>
+        <div>
+          <p class='habit-card__title'>{{ habit.title }}</p>
+          {% if habit.scheduled_start %}
+            <p class='habit-card__time'>{{ habit.scheduled_start|time:'H:i' }}</p>
+          {% endif %}
+        </div>
+      </article>
+    {% empty %}
+      <p>Привычек пока нет.</p>
+    {% endfor %}
+  </section>
+{% endblock %}
