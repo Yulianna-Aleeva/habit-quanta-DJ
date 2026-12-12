@@ -1,11 +1,14 @@
+from django.utils import timezone
 from rest_framework import serializers
 
 from habits.models import Habit
-from habits.services import get_habit_stats
+from habits.services import get_countdown_progress, get_habit_stats, get_quota_progress
 
 
 class HabitSerializer(serializers.ModelSerializer):
     stats = serializers.SerializerMethodField()
+    quota_progress = serializers.SerializerMethodField()
+    countdown_progress = serializers.SerializerMethodField()
 
     class Meta:
         model = Habit
@@ -48,8 +51,28 @@ class HabitSerializer(serializers.ModelSerializer):
             'is_active',
             'created_at',
             'stats',
+            'quota_progress',
+            'countdown_progress',
         ]
-        read_only_fields = ['id', 'uid', 'created_at', 'stats']
+        read_only_fields = [
+            'id',
+            'uid',
+            'created_at',
+            'stats',
+            'quota_progress',
+            'countdown_progress',
+        ]
 
     def get_stats(self, obj: Habit) -> dict:
         return get_habit_stats(obj)
+
+    def get_quota_progress(self, obj: Habit) -> dict | None:
+        return get_quota_progress(obj, timezone.localtime())
+
+    def get_countdown_progress(self, obj: Habit) -> dict | None:
+        stats = get_habit_stats(obj)
+        return get_countdown_progress(
+            obj,
+            timezone.localdate(),
+            completed_count=stats['completed'],
+        )
