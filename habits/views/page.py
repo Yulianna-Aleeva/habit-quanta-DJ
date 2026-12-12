@@ -4,13 +4,20 @@ from django.shortcuts import render
 from django.utils import timezone
 
 from habits.models import Habit
-from habits.services import filter_visible_habits, get_habit_stats, pick_habit_phrase
+from habits.services import (
+    filter_visible_habits,
+    get_countdown_progress,
+    get_habit_stats,
+    get_quota_progress,
+    pick_habit_phrase,
+)
 
 
 def index_page(request):
     habits = []
     if request.user.is_authenticated:
-        today = timezone.localdate()
+        now = timezone.localtime()
+        today = now.date()
         yesterday = today - timedelta(days=1)
         impulse_unlocked = bool(request.session.get('impulse_unlocked', False))
         queryset = (
@@ -36,5 +43,11 @@ def index_page(request):
                 streak=stats['streak'],
                 last_marker=last_marker,
                 missed_yesterday=missed_yesterday,
+            )
+            habit.quota_progress = get_quota_progress(habit, now)
+            habit.countdown_progress = get_countdown_progress(
+                habit,
+                today,
+                completed_count=stats['completed'],
             )
     return render(request, 'habits/index.html', {'habits': habits})
