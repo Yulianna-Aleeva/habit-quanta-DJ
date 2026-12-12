@@ -1,6 +1,7 @@
 from .archive import ARCHIVE_SCHEMA_VERSION, export_habit_data, import_logs_into_habit
 from .chain import can_complete_habit_in_chain
 from .completion import toggle_habit_today
+from .countdown import get_countdown_progress
 from .event_scope import delete_habit_event, update_habit_event
 from .quiet_window import is_in_quiet_window, shift_out_of_quiet_window
 from .quota import get_quota_progress
@@ -16,6 +17,7 @@ __all__ = [
     'delete_habit_event',
     'export_habit_data',
     'filter_visible_habits',
+    'get_countdown_progress',
     'get_habit_stats',
     'get_quota_progress',
     'import_logs_into_habit',
