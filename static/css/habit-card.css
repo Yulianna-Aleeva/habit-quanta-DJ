@@ -1,5 +1,6 @@
 .habit-card {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -41,5 +42,36 @@
 }
 
 .habit-card__delete {
+  color: var(--color-muted);
+}
+
+.habit-edit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.habit-edit input {
+  padding: 6px 10px;
+  border: 1px solid var(--color-muted);
+  border-radius: 10px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.habit-edit button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--color-plum);
+  color: var(--color-surface);
+  cursor: pointer;
+}
+
+.habit-edit .habit-edit__cancel {
+  background-color: transparent;
   color: var(--color-muted);
 }
