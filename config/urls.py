@@ -3,10 +3,11 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 
-from habits.views import index_page
+from habits.views import archive_page, index_page
 
 urlpatterns = [
     path('', index_page, name='index'),
+    path('archive/', archive_page, name='archive'),
     path('admin/', admin.site.urls),
     path('api/', include('habits.urls')),
     path('api/users/', include('users.urls')),
