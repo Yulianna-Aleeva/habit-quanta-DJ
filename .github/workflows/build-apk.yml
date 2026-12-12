@@ -30,9 +30,11 @@ jobs:
       - name: Initialize Capacitor project
         working-directory: mobile-app
         run: |
+          mkdir -p www
+          cp -r index.html archive.html css js img www/
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init 'Кванта Воли' 'ru.habitquanta.app' --web-dir .
+          npx cap init 'Кванта Воли' 'ru.habitquanta.app' --web-dir www
           npx cap add android
           npx cap sync android
 
