@@ -9,6 +9,7 @@ urlpatterns = [
     path('', index_page, name='index'),
     path('admin/', admin.site.urls),
     path('api/', include('habits.urls')),
+    path('api/users/', include('users.urls')),
 ]
 
 if settings.DEBUG:
