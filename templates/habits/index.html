@@ -38,9 +38,12 @@
             <p class='habit-card__phrase'>{{ habit.phrase }}</p>
           {% endif %}
         </div>
-        <button type='button' class='habit-card__toggle' aria-pressed='{{ habit.is_done_today|yesno:'true,false' }}'>
-          {% if habit.is_done_today %}Сделано{% else %}Отметить{% endif %}
-        </button>
+        <div class='habit-card__actions'>
+          <button type='button' class='habit-card__toggle' aria-pressed='{{ habit.is_done_today|yesno:'true,false' }}'>
+            {% if habit.is_done_today %}Сделано{% else %}Отметить{% endif %}
+          </button>
+          <button type='button' class='habit-card__delete'>Убрать</button>
+        </div>
       </article>
     {% empty %}
       <p>Привычек пока нет.</p>

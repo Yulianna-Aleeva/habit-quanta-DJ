@@ -33,3 +33,13 @@
   font-size: 0.85rem;
   color: var(--color-plum);
 }
+
+.habit-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.habit-card__delete {
+  color: var(--color-muted);
+}
