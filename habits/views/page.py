@@ -51,3 +51,16 @@ def index_page(request):
                 completed_count=stats['completed'],
             )
     return render(request, 'habits/index.html', {'habits': habits})
+
+
+def archive_page(request):
+    habits = []
+    if request.user.is_authenticated:
+        impulse_unlocked = bool(request.session.get('impulse_unlocked', False))
+        habits = list(
+            filter_visible_habits(
+                Habit.objects.filter(user=request.user, is_active=False),
+                impulse_unlocked,
+            ).order_by('title', 'id')
+        )
+    return render(request, 'habits/archive.html', {'habits': habits})
