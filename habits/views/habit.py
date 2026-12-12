@@ -5,7 +5,7 @@ from rest_framework.response import Response
 
 from habits.models import Habit
 from habits.serializers import HabitSerializer
-from habits.services import export_habit_data, import_logs_into_habit
+from habits.services import export_habit_data, import_logs_into_habit, toggle_habit_today
 
 
 class HabitViewSet(viewsets.ModelViewSet):
@@ -21,6 +21,11 @@ class HabitViewSet(viewsets.ModelViewSet):
 
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)
+
+    @action(detail=True, methods=['post'], url_path='toggle')
+    def toggle_today(self, request, pk=None):
+        habit = self.get_object()
+        return Response(toggle_habit_today(habit))
 
     @action(detail=True, methods=['get'], url_path='export')
     def export_archive(self, request, pk=None):
