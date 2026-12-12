@@ -15,6 +15,19 @@
           {% if habit.scheduled_start %}
             <p class='habit-card__time'>{{ habit.scheduled_start|time:'H:i' }}</p>
           {% endif %}
+          {% if habit.quota_progress %}
+            <p class='habit-card__meta'>Квота: {{ habit.quota_progress.done }} из {{ habit.quota_progress.target }}</p>
+          {% endif %}
+          {% if habit.countdown_progress %}
+            <p class='habit-card__meta'>
+              {% if habit.countdown_progress.remaining_count is not None %}
+                Осталось раз: {{ habit.countdown_progress.remaining_count }}
+              {% endif %}
+              {% if habit.countdown_progress.remaining_days is not None %}
+                Осталось дней: {{ habit.countdown_progress.remaining_days }}
+              {% endif %}
+            </p>
+          {% endif %}
           {% if habit.phrase %}
             <p class='habit-card__phrase'>{{ habit.phrase }}</p>
           {% endif %}

@@ -17,7 +17,8 @@
   border-left-color: var(--color-sage);
 }
 
-.habit-card__time {
+.habit-card__time,
+.habit-card__meta {
   font-size: 0.85rem;
   color: var(--color-muted);
 }
