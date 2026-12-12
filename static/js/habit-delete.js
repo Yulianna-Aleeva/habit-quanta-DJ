@@ -13,6 +13,11 @@ async function handleDelete(button) {
   if (!card) {
     return;
   }
+  const titleNode = card.querySelector('.habit-card__title');
+  const label = titleNode ? `«${titleNode.textContent.trim()}»` : 'эту привычку';
+  if (!window.confirm(`Убрать ${label} в архив?`)) {
+    return;
+  }
   const habitId = card.dataset.habitId;
   const response = await fetch(`/api/habits/${habitId}/event/`, {
     method: 'DELETE',
