@@ -15,6 +15,9 @@
           {% if habit.scheduled_start %}
             <p class='habit-card__time'>{{ habit.scheduled_start|time:'H:i' }}</p>
           {% endif %}
+          {% if habit.phrase %}
+            <p class='habit-card__phrase'>{{ habit.phrase }}</p>
+          {% endif %}
         </div>
         <button type='button' class='habit-card__toggle' aria-pressed='{{ habit.is_done_today|yesno:'true,false' }}'>
           {% if habit.is_done_today %}Сделано{% else %}Отметить{% endif %}
