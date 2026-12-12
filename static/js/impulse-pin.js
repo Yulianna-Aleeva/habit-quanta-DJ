@@ -1,10 +1,7 @@
-function getCookie(name) {
-  const match = document.cookie.match(new RegExp(`(^|; )${name}=([^;]*)`));
-  return match ? decodeURIComponent(match[2]) : '';
-}
+import { getCookie } from './cookies.js';
 
 async function submitImpulsePin(form) {
-  const input = form.querySelector('input[name="pin"]');
+  const input = form.querySelector('input[name=\'pin\']');
   const statusNode = form.querySelector('.impulse-pin__status');
   if (!input) {
     return;

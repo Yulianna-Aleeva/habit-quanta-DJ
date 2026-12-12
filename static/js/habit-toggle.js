@@ -1,7 +1,4 @@
-function getCookie(name) {
-  const match = document.cookie.match(new RegExp(`(^|; )${name}=([^;]*)`));
-  return match ? decodeURIComponent(match[2]) : '';
-}
+import { getCookie } from './cookies.js';
 
 async function handleToggle(button) {
   const card = button.closest('[data-habit-id]');
