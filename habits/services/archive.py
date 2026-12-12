@@ -45,23 +45,34 @@ def import_logs_into_habit(habit: Habit, payload: dict) -> int:
         raise ValueError('Неподдерживаемая версия архива.')
     imported = 0
     for item in payload.get('logs', []):
-        _, created = HabitLog.objects.update_or_create(
-            uid=item['uid'],
-            defaults={
-                'habit': habit,
-                'event_date': date.fromisoformat(item['event_date']),
-                'actual_start': _parse_time(item.get('actual_start')),
-                'actual_end': _parse_time(item.get('actual_end')),
-                'actual_duration_seconds': item.get('actual_duration_seconds'),
-                'completed_quantity': (
-                    Decimal(item['completed_quantity']) if item.get('completed_quantity') is not None else None
-                ),
-                'marker': item.get('marker', ''),
-                'edit_scope': item.get('edit_scope', 'only_this'),
-                'is_completed': item.get('is_completed', True),
-                'note': item.get('note', ''),
-            },
-        )
-        if created:
-            imported += 1
+        defaults = {
+            'event_date': date.fromisoformat(item['event_date']),
+            'actual_start': _parse_time(item.get('actual_start')),
+            'actual_end': _parse_time(item.get('actual_end')),
+            'actual_duration_seconds': item.get('actual_duration_seconds'),
+            'completed_quantity': (
+                Decimal(item['completed_quantity']) if item.get('completed_quantity') is not None else None
+            ),
+            'marker': item.get('marker', ''),
+            'edit_scope': item.get('edit_scope', 'only_this'),
+            'is_completed': item.get('is_completed', True),
+            'note': item.get('note', ''),
+        }
+        existing = HabitLog.objects.filter(habit=habit, uid=item['uid']).first()
+        if not existing and HabitLog.objects.filter(uid=item['uid']).exists():
+            existing = HabitLog.objects.filter(
+                habit=habit,
+                event_date=defaults['event_date'],
+                note=defaults['note'],
+            ).first()
+        if existing:
+            for field, value in defaults.items():
+                setattr(existing, field, value)
+            existing.save(update_fields=list(defaults.keys()))
+            continue
+        if HabitLog.objects.filter(uid=item['uid']).exists():
+            HabitLog.objects.create(habit=habit, **defaults)
+        else:
+            HabitLog.objects.create(habit=habit, uid=item['uid'], **defaults)
+        imported += 1
     return imported
