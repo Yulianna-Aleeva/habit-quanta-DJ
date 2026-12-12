@@ -1,8 +1,14 @@
+from .archive import ARCHIVE_SCHEMA_VERSION, export_habit_data, import_logs_into_habit
 from .quiet_window import is_in_quiet_window, shift_out_of_quiet_window
 from .schedule import calculate_next_after_completion, is_cycle_active_day
+from .stats import get_habit_stats
 
 __all__ = [
+    'ARCHIVE_SCHEMA_VERSION',
     'calculate_next_after_completion',
+    'export_habit_data',
+    'get_habit_stats',
+    'import_logs_into_habit',
     'is_cycle_active_day',
     'is_in_quiet_window',
     'shift_out_of_quiet_window',
