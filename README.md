@@ -29,6 +29,10 @@
 2. Установите зависимости:
    `poetry install`
 
+## Запуск
+
+`python manage.py runserver 8888`
+
 ## Лицензия
 
 Этот проект лицензирован по [лицензии MIT](LICENSE.txt).
