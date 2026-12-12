@@ -2,7 +2,7 @@
 
 {% block content %}
   <h1>Архив привычек</h1>
-  <p><a href='{% url 'index' %}'>Назад к привычкам</a></p>
+  <p class='page-nav'><a href='{% url 'index' %}'>Назад к привычкам</a></p>
   <section aria-label='Архив привычек'>
     {% for habit in habits %}
       <article class='habit-card' data-habit-id='{{ habit.id }}'>
