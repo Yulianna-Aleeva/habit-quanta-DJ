@@ -34,8 +34,13 @@ jobs:
         working-directory: mobile-app
         run: |
           rm -rf www android
-          mkdir -p www
-          cp -r index.html archive.html css js img www/
+          mkdir -p www/img
+          cp -r index.html archive.html css js www/
+          if [ -d img ]; then
+            cp -r img/* www/img/
+          elif [ -d ../static/img ]; then
+            cp -r ../static/img/* www/img/
+          fi
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
           npx cap init 'Кванта Воли' 'ru.habitquanta.app' --web-dir www
