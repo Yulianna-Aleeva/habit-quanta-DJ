@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - develop
+      - mobile
     paths:
       - 'mobile-app/**'
       - '.github/workflows/build-apk.yml'
