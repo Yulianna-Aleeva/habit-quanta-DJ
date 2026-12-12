@@ -10,6 +10,7 @@ from habits.serializers import HabitSerializer
 from habits.services import (
     delete_habit_event,
     export_habit_data,
+    filter_visible_habits,
     import_logs_into_habit,
     toggle_habit_today,
     update_habit_event,
@@ -21,11 +22,13 @@ class HabitViewSet(viewsets.ModelViewSet):
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
-        return (
+        queryset = (
             Habit.objects.filter(user=self.request.user)
             .select_related('parent_habit')
             .prefetch_related('logs')
         )
+        impulse_unlocked = bool(self.request.session.get('impulse_unlocked', False))
+        return filter_visible_habits(queryset, impulse_unlocked)
 
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)
