@@ -43,6 +43,7 @@
           <button type='button' class='habit-card__toggle' aria-pressed='{{ habit.is_done_today|yesno:'true,false' }}'>
             {% if habit.is_done_today %}Сделано{% else %}Отметить{% endif %}
           </button>
+          <button type='button' class='habit-card__edit'>Изменить</button>
           <button type='button' class='habit-card__delete'>Убрать</button>
         </div>
       </article>
