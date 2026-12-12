@@ -1,0 +1,29 @@
+.habit-create {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.habit-create input {
+  padding: 8px 12px;
+  border: 1px solid var(--color-muted);
+  border-radius: 10px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.habit-create button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--color-plum);
+  color: var(--color-surface);
+  cursor: pointer;
+}
+
+.habit-create__status {
+  font-size: 0.85rem;
+  color: var(--color-plum);
+}
