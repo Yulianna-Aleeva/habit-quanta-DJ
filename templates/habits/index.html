@@ -4,13 +4,16 @@
   <h1>КВАНТА ВОЛИ</h1>
   <section aria-label='Привычки'>
     {% for habit in habits %}
-      <article class='habit-card'>
+      <article class='habit-card{% if habit.is_done_today %} habit-card--done{% endif %}' data-habit-id='{{ habit.id }}'>
         <div>
           <p class='habit-card__title'>{{ habit.title }}</p>
           {% if habit.scheduled_start %}
             <p class='habit-card__time'>{{ habit.scheduled_start|time:'H:i' }}</p>
           {% endif %}
         </div>
+        <button type='button' class='habit-card__toggle' aria-pressed='{{ habit.is_done_today|yesno:'true,false' }}'>
+          {% if habit.is_done_today %}Сделано{% else %}Отметить{% endif %}
+        </button>
       </article>
     {% empty %}
       <p>Привычек пока нет.</p>
