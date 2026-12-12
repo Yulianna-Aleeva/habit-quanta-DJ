@@ -1,0 +1,28 @@
+.habit-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  background-color: var(--color-surface);
+  border-left: 4px solid var(--color-plum);
+  border-radius: 12px;
+  transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+.habit-card--done {
+  opacity: 0.55;
+  filter: grayscale(1);
+  border-left-color: var(--color-sage);
+}
+
+.habit-card__time {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.habit-card__title {
+  font-weight: 600;
+  color: var(--color-plum-dark);
+}
