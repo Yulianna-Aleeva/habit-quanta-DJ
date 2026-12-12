@@ -36,7 +36,11 @@ class HabitViewSet(viewsets.ModelViewSet):
     @action(detail=True, methods=['post'], url_path='toggle')
     def toggle_today(self, request, pk=None):
         habit = self.get_object()
-        return Response(toggle_habit_today(habit))
+        try:
+            result = toggle_habit_today(habit)
+        except ValueError as exc:
+            return Response({'detail': str(exc)}, status=status.HTTP_400_BAD_REQUEST)
+        return Response(result)
 
     @action(detail=True, methods=['patch', 'delete'], url_path='event')
     def manage_event(self, request, pk=None):
