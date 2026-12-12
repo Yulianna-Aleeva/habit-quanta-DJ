@@ -44,7 +44,7 @@ def index_page(request):
                 last_marker=last_marker,
                 missed_yesterday=missed_yesterday,
             )
-            habit.quota_progress = get_quota_progress(habit, now)
+            habit.quota_progress = get_quota_progress(habit, now, logs=logs)
             habit.countdown_progress = get_countdown_progress(
                 habit,
                 today,
