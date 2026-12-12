@@ -1,11 +1,19 @@
+from datetime import date
+
 from rest_framework import status, viewsets
 from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
-from habits.models import Habit
+from habits.models import EditScope, Habit
 from habits.serializers import HabitSerializer
-from habits.services import export_habit_data, import_logs_into_habit, toggle_habit_today
+from habits.services import (
+    delete_habit_event,
+    export_habit_data,
+    import_logs_into_habit,
+    toggle_habit_today,
+    update_habit_event,
+)
 
 
 class HabitViewSet(viewsets.ModelViewSet):
@@ -26,6 +34,29 @@ class HabitViewSet(viewsets.ModelViewSet):
     def toggle_today(self, request, pk=None):
         habit = self.get_object()
         return Response(toggle_habit_today(habit))
+
+    @action(detail=True, methods=['patch', 'delete'], url_path='event')
+    def manage_event(self, request, pk=None):
+        habit = self.get_object()
+        scope = request.data.get('scope', EditScope.ONLY_THIS)
+        if scope not in EditScope.values:
+            return Response({'detail': 'Неверная область изменения.'}, status=status.HTTP_400_BAD_REQUEST)
+        try:
+            event_date = date.fromisoformat(request.data['event_date'])
+        except (KeyError, TypeError, ValueError):
+            return Response({'detail': 'Укажи event_date в формате YYYY-MM-DD.'}, status=status.HTTP_400_BAD_REQUEST)
+
+        if request.method == 'DELETE':
+            return Response(delete_habit_event(habit, event_date, scope))
+
+        result = update_habit_event(
+            habit,
+            event_date,
+            scope,
+            log_updates=request.data.get('log_updates'),
+            habit_updates=request.data.get('habit_updates'),
+        )
+        return Response(result)
 
     @action(detail=True, methods=['get'], url_path='export')
     def export_archive(self, request, pk=None):
