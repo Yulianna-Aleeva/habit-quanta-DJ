@@ -7,6 +7,12 @@
     <button type='submit'>Открыть</button>
     <span class='impulse-pin__status' aria-live='polite'></span>
   </form>
+  <form id='habit-create-form' class='habit-create' autocomplete='off'>
+    <input type='text' name='title' placeholder='Новая привычка' aria-label='Новая привычка' required>
+    <input type='time' name='scheduled_start' aria-label='Время начала'>
+    <button type='submit'>Добавить</button>
+    <span class='habit-create__status' aria-live='polite'></span>
+  </form>
   <section aria-label='Привычки'>
     {% for habit in habits %}
       <article class='habit-card{% if habit.is_done_today %} habit-card--done{% endif %}' data-habit-id='{{ habit.id }}'>
